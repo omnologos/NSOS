@@ -8,6 +8,14 @@ The operational series of prompts is contained in [`NSOS_COMPILER.md`](NSOS_COMP
 
 [Download the compiler specification (PDF, v1.0.0, editorially clarified)](docs/downloads/NSOS_Compiler_Specification_v1.0.0_revised.pdf)
 
+## Research paper
+
+**[Can a Novel Be Compiled?](docs/downloads/Can_a_Novel_Be_Compiled_Preprint.pdf)** (PDF, preprint, December 2026)
+
+*Provenance-preserving semantic compilation of a literary manuscript with a language model* — Maurizio Morabito, Nexological Press. CC BY 4.0.
+
+The paper documents the author's case study of a 92,778-word Italian literary mystery across 194 compiler runs and nine manuscript versions, including an English adaptation. It describes the prompt-based methodology, human authority, recorded failures and corrective procedures. The case-study build used Claude; independent replication, extraction accuracy assessment and cross-model comparative validation remain outstanding. The underlying manuscript and full build are not released.
+
 ## Repository contents
 
 | Path | What it is |

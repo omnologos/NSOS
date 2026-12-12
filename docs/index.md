@@ -25,6 +25,14 @@ NSOS defines a 21-phase pipeline (Phases 0–20) for manuscript analysis. A larg
 
 **[Download the compiler specification (PDF, v1.0.0, editorially clarified)](downloads/NSOS_Compiler_Specification_v1.0.0_revised.pdf)**
 
+## Research paper
+
+**[Can a Novel Be Compiled?](downloads/Can_a_Novel_Be_Compiled_Preprint.pdf)** (PDF, preprint, December 2026)
+
+*Provenance-preserving semantic compilation of a literary manuscript with a language model* — Maurizio Morabito, Nexological Press. CC BY 4.0.
+
+The paper documents the author's case study of a 92,778-word Italian literary mystery across 194 compiler runs and nine manuscript versions, including an English adaptation. It describes the prompt-based methodology, human authority, recorded failures and corrective procedures. The case-study build used Claude; independent replication, extraction accuracy assessment and cross-model comparative validation remain outstanding. The underlying manuscript and full build are not released.
+
 ## Explore NSOS
 
 - [Repository and instructions](https://github.com/omnologos/NSOS)
