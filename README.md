@@ -6,6 +6,8 @@ Author: Maurizio Morabito, Nexological Press · ORCID [0009-0004-5497-6858](http
 
 The operational series of prompts is contained in [`NSOS_COMPILER.md`](NSOS_COMPILER.md).
 
+[Download the compiler specification (PDF, v1.0.0, editorially clarified)](docs/downloads/NSOS_Compiler_Specification_v1.0.0_revised.pdf)
+
 ## Repository contents
 
 | Path | What it is |

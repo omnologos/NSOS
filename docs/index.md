@@ -23,6 +23,8 @@ NSOS defines a 21-phase pipeline (Phases 0–20) for manuscript analysis. A larg
 - Record human overrides without erasing text-derived values.
 - Track dependencies, versions and coverage.
 
+**[Download the compiler specification (PDF, v1.0.0, editorially clarified)](downloads/NSOS_Compiler_Specification_v1.0.0_revised.pdf)**
+
 ## Explore NSOS
 
 - [Repository and instructions](https://github.com/omnologos/NSOS)
