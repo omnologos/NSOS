@@ -1,16 +1,16 @@
 # NSOS — Novel Semantic Operating System
 
-**A compiler specification that turns a novel manuscript into a queryable, versioned, auditable semantic system.**
+**NSOS — Novel Semantic Operating System — is a structured, multi-phase prompt methodology for compiling literary manuscripts into queryable, versioned and auditable semantic systems. Developed and tested predominantly using Anthropic's Claude, NSOS defines 21 phases of semantic compilation, supported by formal schemas, dependency rules and a Python validation tool.**
 
 Author: Maurizio Morabito, Nexological Press · ORCID [0009-0004-5497-6858](https://orcid.org/0009-0004-5497-6858)
 
-The full specification is in [`NSOS_COMPILER.md`](NSOS_COMPILER.md).
+The operational series of prompts is contained in [`NSOS_COMPILER.md`](NSOS_COMPILER.md).
 
 ## Repository contents
 
 | Path | What it is |
 |---|---|
-| `NSOS_COMPILER.md` | The compiler specification: invariants, global conventions, Phases 0–20, coverage report, execution protocol |
+| `NSOS_COMPILER.md` | The prompt-based compiler specification: invariants, global conventions, Phases 0–20, coverage report, execution protocol |
 | `templates/meta/schema.txt` | Starting schema: canonical serialization, language policy fields, ID namespaces, record types with required fields, enumerations, base relation vocabulary |
 | `templates/meta/phase_dag.txt` | Required and optional inputs for each phase, used to decide phase eligibility |
 | `templates/meta/authority_map.txt` | The authoritative store for each semantic class |
@@ -21,9 +21,9 @@ The full specification is in [`NSOS_COMPILER.md`](NSOS_COMPILER.md).
 
 ## What it does
 
-NSOS defines a 21-phase pipeline (Phase 0 to Phase 20). A language model, or any other extractor, runs it as a compiler over a manuscript. The output is a set of typed JSONL stores that cover structure, assertions, claims, entities, events, temporal constraints, belief states, mysteries, analytic layers, metrics, and a retrieval package. Every record can be traced back to a source span in the raw text.
+NSOS defines a 21-phase pipeline (Phase 0 to Phase 20). A large language model executes the structured series of prompts as a compiler over a manuscript. The Python checker validates generated records; it is not the compiler. The specification is not designed exclusively for Claude, but systematic cross-model comparative validation remains outstanding. The output is a set of typed JSONL stores that cover structure, assertions, claims, entities, events, temporal constraints, belief states, mysteries, analytic layers, metrics, and a retrieval package. Every record can be traced back to a source span in the raw text.
 
-It was developed and tested over more than 190 compiler runs on a full-length literary novel. Between runs, the author revised the manuscript only to correct errors the runs had found. The last 50–60 runs covered an adaptation of the novel into a second language.
+The author reports development and testing predominantly using Claude over more than 190 compiler runs on a full-length literary novel. Between runs, the author revised the manuscript only to correct errors the runs had found. The last 50–60 runs covered an adaptation of the novel into a second language.
 
 ## Design principles
 
