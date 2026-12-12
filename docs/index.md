@@ -1,17 +1,58 @@
 ---
 layout: default
+title: "NSOS — Novel Semantic Operating System"
 ---
-# Novel Semantic Operating System
 
 **A compiler specification that turns a novel manuscript into a queryable, versioned, auditable semantic system.**
 
-Maurizio Morabito · Nexological Press · [ORCID](https://orcid.org/0009-0004-5497-6858)
+**Maurizio Morabito** · [ORCID 0009-0004-5497-6858](https://orcid.org/0009-0004-5497-6858) · Independent research · Nexological Press
 
-NSOS defines 21 phases for manuscript analysis, separating textual assertions from story-world claims, preserving ambiguity, provenance and author authority.
+## Research question
+
+How can a literary manuscript be represented as a semantic system without losing textual provenance, ambiguity or author authority?
+
+NSOS defines a 21-phase pipeline (Phases 0–20) for manuscript analysis. A language model or another extractor executes the specification, producing typed JSONL stores covering assertions, claims, entities, events, temporal constraints, belief states and other semantic layers.
+
+## Design principles
+
+- Preserve the raw manuscript and trace derived records to source spans.
+- Separate assertions from story-world claims.
+- Keep epistemic status separate from consistency status.
+- Represent ambiguity, competing candidates and distinct reality layers explicitly.
+- Keep interpretation separate from canonical records.
+- Record human overrides without erasing text-derived values.
+- Track dependencies, versions and coverage.
+
+## Explore NSOS
 
 - [Repository and instructions](https://github.com/omnologos/NSOS)
 - [Compiler specification](https://github.com/omnologos/NSOS/blob/main/NSOS_COMPILER.md)
-- [Example build](https://github.com/omnologos/NSOS/tree/main/examples/minimal)
-- [Related research: BBIM](https://omnologos.github.io/BBIM/)
+- [Schema and templates](https://github.com/omnologos/NSOS/tree/main/templates/meta)
+- [Validation tool](https://github.com/omnologos/NSOS/blob/main/tools/nsos_check.py)
+- [Minimal synthetic example](https://github.com/omnologos/NSOS/tree/main/examples/minimal)
+- [Version 1.0.0 release](https://github.com/omnologos/NSOS/releases/tag/v1.0.0)
+- [Citation metadata](https://github.com/omnologos/NSOS/blob/main/CITATION.cff)
+
+## Research status
+
+The author reports more than 190 compiler runs on a full-length literary novel, including runs on a second-language adaptation. The public repository provides the specification, checker and synthetic example, not the full run history. Independent replication and evaluation remain outstanding.
+
+## Collaboration
+
+Feedback, counterexamples and independent replications are welcome. [Open an issue](https://github.com/omnologos/NSOS/issues) or contact nexologicalpress@gmail.com.
+
+## Related research
+
+[BBIM — Building Bridges Innovation Methodology](https://omnologos.github.io/BBIM/) · [Repository](https://github.com/omnologos/BBIM)
+
+An independent research project on structured cross-domain exploration and innovation.
+
+## Licence
 
 Version 1.0.0 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+---
+
+<footer style="text-align: center; font-size: 0.85em; opacity: 0.75;">
+Last updated: {{ site.time | date: "%B %d, %Y, %H:%M" }}GMT
+</footer>
