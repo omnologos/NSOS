@@ -3,7 +3,7 @@ layout: default
 title: "NSOS — Novel Semantic Operating System"
 ---
 
-**A compiler specification that turns a novel manuscript into a queryable, versioned, auditable semantic system.**
+**NSOS — Novel Semantic Operating System — is a structured, multi-phase prompt methodology for compiling literary manuscripts into queryable, versioned and auditable semantic systems. Developed and tested predominantly using Anthropic's Claude, NSOS defines 21 phases of semantic compilation, supported by formal schemas, dependency rules and a Python validation tool.**
 
 **Maurizio Morabito** · [ORCID 0009-0004-5497-6858](https://orcid.org/0009-0004-5497-6858) · Independent research · Nexological Press
 
@@ -11,7 +11,7 @@ title: "NSOS — Novel Semantic Operating System"
 
 How can a literary manuscript be represented as a semantic system without losing textual provenance, ambiguity or author authority?
 
-NSOS defines a 21-phase pipeline (Phases 0–20) for manuscript analysis. A language model or another extractor executes the specification, producing typed JSONL stores covering assertions, claims, entities, events, temporal constraints, belief states and other semantic layers.
+NSOS defines a 21-phase pipeline (Phases 0–20) for manuscript analysis. A large language model executes the structured series of prompts, producing typed JSONL stores covering assertions, claims, entities, events, temporal constraints, belief states and other semantic layers.
 
 ## Design principles
 
@@ -35,7 +35,7 @@ NSOS defines a 21-phase pipeline (Phases 0–20) for manuscript analysis. A lang
 
 ## Research status
 
-The author reports more than 190 compiler runs on a full-length literary novel, including runs on a second-language adaptation. The public repository provides the specification, checker and synthetic example, not the full run history. Independent replication and evaluation remain outstanding.
+The author reports more than 190 compiler runs on a full-length literary novel, including runs on a second-language adaptation. The public repository provides the specification, checker and synthetic example, not the full run history. The reported development and testing used predominantly Anthropic's Claude. The specification is not designed exclusively for Claude, but systematic cross-model comparative validation remains outstanding. Independent replication and evaluation remain outstanding.
 
 ## Collaboration
 
