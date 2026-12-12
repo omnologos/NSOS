@@ -1,5 +1,5 @@
 title: "NSOS — Novel Semantic Operating System"
-description: A compiler specification for manuscript analysis
+description: "A prompt-based semantic compiler for literary manuscripts — developed and tested predominantly using Claude"
 theme: jekyll-theme-cayman
 
 timezone: Etc/GMT
