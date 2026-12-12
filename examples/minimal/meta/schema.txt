@@ -1,0 +1,193 @@
+# NSOS — schema.txt (generic template)
+#
+# Starting schema for a new NSOS build. Phase 0 copies this file to /meta/schema.txt,
+# fills the language policy for the manuscript, and tightens it after the first run
+# (see "First run" in NSOS_COMPILER.md). Every change bumps SCHEMA_VERSION and is
+# recorded in /meta/delta.txt.
+
+SCHEMA_VERSION=1.0.0
+SPEC=NSOS_COMPILER.md v1.0.0
+
+# ---------------------------------------------------------------------------
+# 1. CANONICAL SERIALIZATION (§1.5, §1.11)
+# ---------------------------------------------------------------------------
+
+ENCODING=                UTF-8, no BOM
+UNICODE_NORMALIZATION=   NFC
+LINE_ENDINGS=            LF
+RECORD_FORMAT=           JSON Lines: one record per line, no blank lines
+KEY_ORDER=               RECORD_TYPE first, then the remaining keys in the order
+                         declared in section 4 for that record type; undeclared
+                         keys follow in lexicographic order
+SEPARATORS=              "," and ":" with no surrounding whitespace
+NON_ASCII=               written literally, never \u-escaped
+MULTI_VALUED_FIELDS=     JSON arrays, sorted ascending unless order is meaningful
+                         (EVIDENCE keeps citation order)
+EMPTY_FIELDS=            omitted; never null, never ""
+NUMBERS=                 integers without leading zeros; decimals with "." and no
+                         trailing zeros
+RECORD_ORDER=            ascending by the record's primary ID
+HASH=                    SHA-256 of the canonical bytes of a file or record
+
+# ---------------------------------------------------------------------------
+# 2. LANGUAGE AND TYPOGRAPHY POLICY (§1.13) — fill in Phase 0
+# ---------------------------------------------------------------------------
+
+LANGUAGE_POLICY_VERSION=1
+MANUSCRIPT_LANGUAGE=
+DIALOGUE_CONVENTION=           guillemets « » | em-dash | double quotes | mixed
+QUOTED_THOUGHT_CONVENTION=
+EMBEDDED_LANGUAGES=
+SENTENCE_SEGMENTER=
+WORD_DEFINITION=
+DIACRITIC_NORMALIZATION=
+
+# A language whose convention is undeclared blocks dialogue detection, speaker
+# attribution and Phase 16.
+
+# ---------------------------------------------------------------------------
+# 3. ID NAMESPACES (§1.1)
+# ---------------------------------------------------------------------------
+
+# Numeric IDs: prefix + "_" + six-digit zero-padded ordinal. Never reused.
+CH_  SC_  BEAT_  PAR_  EVT_  ASRT_  CLAIM_  SRC_  MENTION_  CHK_
+EDGE_  CONSTRAINT_  CS_  OVR_  CHUNK_  CONFLICT_  RUN_  IS_  ANL_
+
+# Named IDs: prefix + "_" + upper-case ASCII slug. Never reused.
+CHAR_  LOC_  OBJ_  SYM_  THR_  THM_  Q_  DOC_  NARR_  RULE_
+
+ID_PATTERN_NUMERIC=   ^[A-Z]+_[0-9]{6}$
+ID_PATTERN_NAMED=     ^[A-Z]+_[A-Z0-9_]+$
+
+# ---------------------------------------------------------------------------
+# 4. RECORD TYPES AND REQUIRED FIELDS
+#    "*" = required. Field order here is the canonical key order.
+# ---------------------------------------------------------------------------
+
+RECORD SOURCE_SPAN        /meta/source_map.jsonl
+  SOURCE_ID*  MANUSCRIPT_VERSION*  RAW_FILE*  RAW_START*  RAW_END*
+  PARAGRAPH_IDS  CURRENT_LOCATOR  TEXT_HASH*  STATUS*  SUPERSEDED_BY
+
+RECORD PARAGRAPH          /meta/paragraph_registry.jsonl
+  PARAGRAPH_ID*  LOCATOR*  SOURCE_ID*  TEXT_HASH*
+
+RECORD ENTITY             /meta/entity_registry.jsonl
+  ENTITY_ID*  ENTITY_TYPE*  CANONICAL_NAME*  ALIASES  FIRST_EVIDENCE  STATUS*
+
+RECORD MENTION            /meta/mention_registry.jsonl
+  MENTION_ID*  SURFACE*  EVIDENCE*  CONTEXT_ASSERTOR  RESOLUTION*
+  RESOLVED_TO  RESOLVED_AT
+
+RECORD ID_MAP             /meta/id_map.jsonl
+  ID*  STATUS*  RETIRED_AT_RUN  REPLACED_BY  REASON
+
+RECORD CANDIDATE_SET      /meta/candidate_sets.jsonl
+  CANDIDATE_SET_ID*  QUESTION*  DOMAIN*  CANDIDATES*  MUTUALLY_EXCLUSIVE*
+  RESOLUTION*  RESOLVED_TO  RESOLVED_AT  EVIDENCE
+
+RECORD OVERRIDE           /meta/overrides.jsonl   (generated from overrides.txt)
+  OVERRIDE_ID*  TARGET*  ACTION*  TEXT_VALUE  EFFECTIVE_VALUE  AUTHORITY*
+  SUPERSEDES  REASON*  PROVENANCE*  DATE*  SCOPE
+
+RECORD ASSERTION          /knowledge/assertions.jsonl
+  ASSERTION_ID*  PROPOSITION*  ASSERTOR*  MODE*  POLARITY*  MODALITY*
+  ABOUT  ADDRESSEE  EVIDENCE*  DEPENDS_ON
+
+RECORD CLAIM              /knowledge/claims.jsonl
+  CLAIM_ID*  SUBJECT*  PREDICATE*  OBJECT*  EPISTEMIC_STATUS*
+  CONSISTENCY_STATUS*  REALITY_LAYER*  VALID_FROM  VALID_TO  AUTHORITY*
+  EVIDENCE*  DERIVED_FROM  NOTES  DEPENDS_ON
+
+RECORD EVENT              /continuity/event_log.jsonl
+  EVENT_ID*  NARRATIVE_POSITION*  DATE  DURATION  REALITY_LAYER*  SCENES
+  BEATS  PARTICIPANTS  DESCRIPTION*  STATE_DELTAS  EPISTEMIC_STATUS*
+  CONSISTENCY_STATUS*  EVIDENCE*  DERIVED_FROM  DEPENDS_ON
+
+RECORD TEMPORAL_CONSTRAINT  /continuity/temporal_constraints.jsonl
+  CONSTRAINT_ID*  LEFT_EVENT*  RELATION*  RIGHT_EVENT*  EPISTEMIC_STATUS*
+  EVIDENCE*
+
+RECORD EDGE               /graph/edges.jsonl   (projection of claims)
+  EDGE_ID*  SUBJECT*  RELATION*  OBJECT*  CLAIM_ID*  VALID_FROM  VALID_TO
+  REALITY_LAYER*  EPISTEMIC_STATUS*  CONSISTENCY_STATUS*  EVIDENCE*
+
+RECORD INFO_STATE         /beliefs/information_states.jsonl
+  INFO_STATE_ID*  CHAR*  SCENE*  BEAT  KNOWS  BELIEVES  BELIEVES_FALSELY  SUSPECTS
+  CONFIRMED_IGNORANCE  NO_EVIDENCE_OF_KNOWLEDGE  ACQUIRED_AT
+  EPISTEMIC_STATUS*  EVIDENCE*
+
+RECORD QUESTION           /mysteries/questions.jsonl
+  ID*  QUESTION*  RAISED_AT*  SETUPS  FALSE_TRAILS  REVEAL  PAYOFF
+  LIFECYCLE*  EPISTEMIC_STATUS*  EVIDENCE*
+
+RECORD ANALYTIC           /analysis/*.jsonl  and  /audit/*.jsonl
+  ID*  LAYER*  EPISTEMIC_STATUS*  EVIDENCE*  ANALYSIS_POLICY_VERSION*
+
+RECORD CHUNK              /rag/chunks.jsonl
+  CHUNK_ID*  PARENT_ID*  TEXT*  SOURCE_IDS*  SUMMARY_ID  NARRATIVE_CEILING*
+  REVEALS  IDENTITIES_SAFE_AT  OPEN_QUESTIONS_AT_ENTRY  OPEN_QUESTIONS_AT_EXIT
+  CHUNK_POLICY_VERSION*  STATUS*
+
+RECORD CONFLICT           /reports/conflicts.jsonl
+  CONFLICT_ID*  CHECK_TYPE*  SEVERITY*  CLAIM_A  CLAIM_B  ENTITY_IDS
+  REALITY_LAYER  OVERLAPPING_INTERVAL  EVIDENCE_A  EVIDENCE_B
+  REASON_INCOMPATIBLE*  MINIMAL_RESOLUTION_LOCUS  OVERRIDE
+
+# ---------------------------------------------------------------------------
+# 5. ENUMERATIONS
+# ---------------------------------------------------------------------------
+
+ENUM EPISTEMIC_STATUS    CONFIRMED | INFERRED | UNRESOLVED
+ENUM CONSISTENCY_STATUS  CLEAR | CONTRADICTED
+ENUM REALITY_LAYER       ACTUAL | REMEMBERED | DREAM | HALLUCINATION | HYPOTHETICAL
+                         | COUNTERFACTUAL | PLANNED | STORY_WITHIN_STORY | REPORTED
+                         | UNRESOLVED
+ENUM AUTHORITY           TEXT_DERIVED | HUMAN_OVERRIDE | AUTHOR_CANON
+ENUM MODE                NARRATION | SPEECH | THOUGHT | MEMORY | DREAM | HALLUCINATION
+                         | WRITING | REPORTED_SPEECH | HYPOTHETICAL | PLAN
+                         | COUNTERFACTUAL
+ENUM POLARITY            positive | negative
+ENUM MODALITY            asserted | questioned | suspected | conditional | denied
+                         | imagined
+ENUM SPAN_STATUS         ACTIVE | RETIRED
+ENUM MENTION_RESOLUTION  RESOLVED | UNRESOLVED | CANDIDATE_SET
+ENUM CANDIDATE_DOMAIN    coreference | speaker attribution | scene boundary
+                         | beat boundary | chronology | identity | motive | location
+                         | possession | pronoun
+ENUM CANDIDATE_RESOLUTION  OPEN | RESOLVED_BY_TEXT | RESOLVED_BY_OVERRIDE
+ENUM OVERRIDE_ACTION     PIN_STATUS | MERGE_IDS | SPLIT_ID | DECLARE_DELIBERATE
+                         | FORCE_BOUNDARY | RESOLVE_CANDIDATE | SUPPRESS_CHECK
+                         | SET_EFFECTIVE_VALUE
+ENUM OVERRIDE_AUTHORITY  HUMAN_OVERRIDE | AUTHOR_CANON
+ENUM LIFECYCLE           OPEN | PAID | ABANDONED | RETIRED | SUPERSEDED
+ENUM TEMPORAL_RELATION   before | after | simultaneous_with | overlaps | during | contains
+ENUM ANALYTIC_LAYER      ANALYTIC | EDITORIAL_ANALYSIS
+ENUM SEVERITY            ERROR | WARNING | INFO | MODEL_GAP
+ENUM BEAT_BOUNDARY       goal | information | valence | compound
+ENUM REFERENCE_TYPE      EXPLICIT_REFERENCE | CALLBACK | FORESHADOWING
+                         | MOTIF_RECURRENCE | ECHO
+ENUM EMOTION_BASIS       EXPLICIT_TEXT | BEHAVIOURAL_INFERENCE | CONTEXTUAL_INFERENCE
+ENUM ENTITY_TYPE         CHARACTER | LOCATION | OBJECT | DOCUMENT | GROUP | SYMBOL
+                         | THEME | THREAD | NARRATOR
+ENUM RECORD_STATUS       ACTIVE | RETIRED
+
+# Any single-valued field may instead hold a CANDIDATE_SET_ID (§1.10).
+
+# ---------------------------------------------------------------------------
+# 6. RELATION VOCABULARY (§6)
+#    New relations follow the vocabulary extension protocol: declare here, write at
+#    least one edge with a CONFIRMED claim and evidence, record in delta.txt — all
+#    in the same run.
+# ---------------------------------------------------------------------------
+
+RELATION located_in     DOMAIN=CHARACTER|OBJECT|LOCATION  RANGE=LOCATION  SYMMETRIC=no  INVERSE=contains_entity  TRANSITIVE=yes  CARDINALITY=n:1  TEMPORAL=yes
+RELATION possesses      DOMAIN=CHARACTER|GROUP  RANGE=OBJECT|DOCUMENT  SYMMETRIC=no  INVERSE=possessed_by  TRANSITIVE=no  CARDINALITY=n:n  TEMPORAL=yes
+RELATION parent_of      DOMAIN=CHARACTER  RANGE=CHARACTER  SYMMETRIC=no  INVERSE=child_of  TRANSITIVE=no  CARDINALITY=n:n  TEMPORAL=no
+RELATION sibling_of     DOMAIN=CHARACTER  RANGE=CHARACTER  SYMMETRIC=yes  INVERSE=sibling_of  TRANSITIVE=no  CARDINALITY=n:n  TEMPORAL=no
+RELATION married_to     DOMAIN=CHARACTER  RANGE=CHARACTER  SYMMETRIC=yes  INVERSE=married_to  TRANSITIVE=no  CARDINALITY=n:n  TEMPORAL=yes
+RELATION employed_by    DOMAIN=CHARACTER  RANGE=CHARACTER|GROUP  SYMMETRIC=no  INVERSE=employs  TRANSITIVE=no  CARDINALITY=n:n  TEMPORAL=yes
+RELATION member_of      DOMAIN=CHARACTER  RANGE=GROUP  SYMMETRIC=no  INVERSE=has_member  TRANSITIVE=no  CARDINALITY=n:n  TEMPORAL=yes
+RELATION acquainted_with  DOMAIN=CHARACTER  RANGE=CHARACTER  SYMMETRIC=yes  INVERSE=acquainted_with  TRANSITIVE=no  CARDINALITY=n:n  TEMPORAL=yes
+RELATION injured        DOMAIN=CHARACTER  RANGE=CHARACTER  SYMMETRIC=no  INVERSE=injured_by  TRANSITIVE=no  CARDINALITY=n:n  TEMPORAL=no
+RELATION authored       DOMAIN=CHARACTER|GROUP  RANGE=DOCUMENT  SYMMETRIC=no  INVERSE=authored_by  TRANSITIVE=no  CARDINALITY=n:n  TEMPORAL=no
+RELATION alludes_to     DOMAIN=*  RANGE=*  SYMMETRIC=no  INVERSE=alluded_by  TRANSITIVE=no  CARDINALITY=n:n  TEMPORAL=no

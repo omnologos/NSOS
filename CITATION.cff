@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use NSOS, please cite it using the metadata below."
+type: software
+title: "NSOS — Novel Semantic Operating System: a compiler specification for manuscript analysis"
+version: 1.0.0
+authors:
+  - given-names: Maurizio
+    family-names: Morabito
+    affiliation: Nexological Press
+    orcid: "https://orcid.org/0009-0004-5497-6858"
+license: CC-BY-4.0
+abstract: >-
+  NSOS is a phased compiler specification that transforms a novel manuscript
+  into a queryable, versioned, auditable semantic system. It separates what the
+  text asserts from what is established in the story world, tracks epistemic
+  status and consistency on independent axes, keeps reality layers distinct,
+  applies an open-world absence policy, represents ambiguity as candidate sets,
+  quarantines interpretive analysis from canonical records, preserves author
+  overrides alongside text-derived values, and produces a spoiler-aware
+  retrieval package. Every derived record is traceable to a source span.
+keywords:
+  - computational literary analysis
+  - narrative knowledge representation
+  - manuscript analysis
+  - large language models
+  - continuity checking
+  - retrieval-augmented generation
+  - digital humanities

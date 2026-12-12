@@ -1,0 +1,85 @@
+# NSOS — Novel Semantic Operating System
+
+**A compiler specification that turns a novel manuscript into a queryable, versioned, auditable semantic system.**
+
+Author: Maurizio Morabito, Nexological Press · ORCID [0009-0004-5497-6858](https://orcid.org/0009-0004-5497-6858)
+
+The full specification is in [`NSOS_COMPILER.md`](NSOS_COMPILER.md).
+
+## Repository contents
+
+| Path | What it is |
+|---|---|
+| `NSOS_COMPILER.md` | The compiler specification: invariants, global conventions, Phases 0–20, coverage report, execution protocol |
+| `templates/meta/schema.txt` | Starting schema: canonical serialization, language policy fields, ID namespaces, record types with required fields, enumerations, base relation vocabulary |
+| `templates/meta/phase_dag.txt` | Required and optional inputs for each phase, used to decide phase eligibility |
+| `templates/meta/authority_map.txt` | The authoritative store for each semantic class |
+| `tools/nsos_check.py` | Checker that validates a build against its schema and the NSOS invariants |
+| `examples/minimal/` | A four-paragraph synthetic manuscript with a small build that passes the checker |
+
+---
+
+## What it does
+
+NSOS defines a 21-phase pipeline (Phase 0 to Phase 20). A language model, or any other extractor, runs it as a compiler over a manuscript. The output is a set of typed JSONL stores that cover structure, assertions, claims, entities, events, temporal constraints, belief states, mysteries, analytic layers, metrics, and a retrieval package. Every record can be traced back to a source span in the raw text.
+
+It was developed and tested over more than 190 compiler runs on a full-length literary novel. Between runs, the author revised the manuscript only to correct errors the runs had found. The last 50–60 runs covered an adaptation of the novel into a second language.
+
+## Design principles
+
+- **The manuscript is the only source of textual evidence.** The raw text is immutable. Every derived record cites source spans, and the spans survive revision through a retire-and-supersede mechanism.
+- **Assertion ≠ claim.** What a character says, remembers, dreams or lies about is recorded as an *assertion* with an assertor and a mode. It becomes a *claim* about the story world only under explicit promotion rules.
+- **Two independent axes.** `EPISTEMIC_STATUS` (CONFIRMED / INFERRED / UNRESOLVED) and `CONSISTENCY_STATUS` (CLEAR / CONTRADICTED) are kept apart. Two confirmed claims can contradict each other, and neither is quietly demoted.
+- **Reality layers.** Actual, remembered, dreamed, hallucinated, hypothetical and reported events are kept separate, so a dead character walking in a dream is never flagged as a continuity error.
+- **Open-world absence policy.** If the compiler finds no evidence of P, it records exactly that and never concludes NOT-P.
+- **Candidate sets.** Ambiguity is represented explicitly and left unresolved until the text, or the author, resolves it.
+- **Analytic quarantine.** Interpretation (arcs, themes, symbols, editorial judgments) can read canonical records but can never feed back into them.
+- **Author authority.** Human overrides change the effective model while the text-derived value stays on record and stays queryable.
+- **Spoiler-aware retrieval.** Each retrieval chunk carries a narrative ceiling, so analysis of an early chapter cannot leak later revelations.
+- **Reproducibility.** Runs, schema and policy versions, hashes, dependency closures and coverage are all recorded, and the compiler reports what it has processed instead of claiming it is complete.
+
+## How to use it
+
+1. Give `NSOS_COMPILER.md` to the model as its operating specification, together with the raw manuscript.
+2. Run **Phase 0 alone** first. Read `ingestion_report.txt`, `ambiguous_breaks.txt` and `coverage_report.txt`, tighten `schema.txt` and the language policy for your manuscript, then re-run Phase 0.
+3. Advance phase by phase following `phase_dag.txt`. At the end of every run, the compiler reports what it did in the format set by the Execution Protocol.
+4. Record your rulings as overrides (`/meta/overrides.txt`). Contested interpretations stay open as candidate sets until you rule on them.
+
+Start a new build by copying `templates/meta/` into the build's `/meta/` and filling in the language policy in `schema.txt` during Phase 0.
+
+## Checking a build
+
+`tools/nsos_check.py` needs only the Python 3.8+ standard library. It reads the build's own `/meta/schema.txt` and reports findings using Phase 19 severities. It changes nothing.
+
+```
+python3 tools/nsos_check.py path/to/build            # invariant checks
+python3 tools/nsos_check.py path/to/build --strict   # also canonical serialization and NFC
+python3 tools/nsos_check.py examples/minimal --strict
+```
+
+It checks:
+
+- required fields, enumerations and duplicate IDs
+- that evidence cites source spans, that no retired span is still cited, and that no derivation dangles
+- analytic quarantine: no canonical record may derive from an analytic record
+- that each graph edge has a claim, uses a declared relation, and agrees with its claim
+- that resolved mentions and candidate sets name their resolution
+- orphaned overrides, and IDs retired but still active
+- that retrieval chunks carry no inlined summaries
+- with `--strict`, canonical key order and NFC normalization
+
+It exits with status 1 if it finds any ERROR, so it can be used as a gate between phases.
+
+## How to cite
+
+Use the "Cite this repository" button on GitHub. A Zenodo DOI can be added once assigned.
+
+> Morabito, M. (2026). *NSOS — Novel Semantic Operating System: a compiler specification for manuscript analysis* (Version 1.0.0). Nexological Press.
+
+## Acknowledgement
+
+NSOS was developed by Maurizio Morabito in sustained collaboration with Claude (Anthropic), which served as the compiler across the build runs.
+
+## Licence
+
+© 2026 Maurizio Morabito. Licensed under the [Creative Commons Attribution 4.0 International licence (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). You may use, adapt and share this specification, including commercially, provided you credit the author and cite this work.

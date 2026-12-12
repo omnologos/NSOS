@@ -1,0 +1,91 @@
+# NSOS — phase_dag.txt (generic template)
+#
+# Declares each phase's required inputs (§1.16). A phase is ELIGIBLE only when every
+# REQUIRES store exists at the current SCHEMA_VERSION and the coverage report shows no
+# blocking gap for it. SOFT inputs are read when present and never block eligibility.
+# Phase 19 is continuous: it runs after every phase over whatever stores exist.
+
+PHASE_DAG_VERSION=1.0.0
+
+PHASE 0   INGESTION, IDENTIFIERS, PROVENANCE
+  REQUIRES  /manuscript/raw/*
+  WRITES    /meta/* (registries, maps, policies), /manuscript/normalized/*
+  BLOCKED_IF  language policy undeclared for dialogue/segmentation fields
+
+PHASE 1   STRUCTURAL DECOMPOSITION
+  REQUIRES  P0: source_map, paragraph_registry, schema
+  WRITES    /scenes/*, /beats/beat_index.jsonl
+
+PHASE 2   METADATA
+  REQUIRES  P1: scenes, beat_index; P0: mention_registry, entity_registry
+  WRITES    scene/beat metadata, /meta/narrators.jsonl
+
+PHASE 3   SUMMARIES
+  REQUIRES  P1, P2
+  SOFT      P5: event_log (KEY_EVENTS back-filled once events exist)
+  WRITES    summaries (SUMMARY_STATUS=INFERRED; never primary evidence)
+
+PHASE 4   SEMANTIC KERNEL AND CORE REGISTRIES
+  REQUIRES  P0: source_map, mention_registry, entity_registry; P1; P2
+  WRITES    /knowledge/assertions.jsonl, claims.jsonl, world_rules.jsonl
+
+PHASE 5   TEMPORAL CORE
+  REQUIRES  P4: claims, assertions
+  WRITES    /continuity/event_log.jsonl, temporal_constraints.jsonl
+
+PHASE 6   KNOWLEDGE GRAPH (projection)
+  REQUIRES  P4: claims; P5: event_log; schema relation vocabulary
+  WRITES    /graph/edges.jsonl
+
+PHASE 7   CROSS REFERENCES
+  REQUIRES  P1; P4
+  WRITES    cross-reference records (analytic unless explicit)
+
+PHASE 8   INFORMATION AND BELIEF STATES
+  REQUIRES  P4; P5; P0: mention_registry (RESOLVED_AT)
+  WRITES    /beliefs/information_states.jsonl, reader model
+
+PHASE 9   CHARACTER ARCS                (analytic)
+  REQUIRES  P1; P4; P5
+  SOFT      P8
+
+PHASE 10  SETUP, PAYOFF, MYSTERY        (analytic)
+  REQUIRES  P4; P5; P8
+  WRITES    /mysteries/questions.jsonl
+
+PHASE 11  THEMES                        (analytic)
+  REQUIRES  P4
+
+PHASE 12  EMOTIONAL TRAJECTORIES        (analytic)
+  REQUIRES  P1; P4
+
+PHASE 13  CONTINUITY STATES             (analytic)
+  REQUIRES  P4; P5
+
+PHASE 14  SYMBOLIC NETWORK              (analytic)
+  REQUIRES  P4; P7; P11
+
+PHASE 15  CAUSAL AND TOPOLOGICAL RELATIONS  (analytic)
+  REQUIRES  P5; P6; P7
+
+PHASE 16  MEASUREMENT AND SURFACE INDEXES
+  REQUIRES  P0 (declared language policy); P1; P2
+  SOFT      P4: entity_registry (surface forms per entity)
+
+PHASE 17  RAG PACKAGE
+  REQUIRES  P0; P1; P8 (reader model); P10 (question IDs for REVEALS)
+  SOFT      P3 (SUMMARY_ID pointers)
+  WRITES    /rag/chunks.jsonl
+
+PHASE 18  EDITORIAL AUDIT               (editorial analysis)
+  REQUIRES  P1; P4; P5
+  SOFT      P7, P9–P15
+
+PHASE 19  VALIDATION AND CONFLICT COMPILER   (continuous)
+  REQUIRES  any existing canonical store
+  READS     /meta/regression_suite.jsonl when present
+  WRITES    /reports/conflicts.jsonl, completion_report.txt
+
+PHASE 20  PROMPT LIBRARY, CANON, MANIFEST
+  REQUIRES  every phase run at least once; P19 current
+  WRITES    prompt_library.txt, canon.txt, manifest.txt

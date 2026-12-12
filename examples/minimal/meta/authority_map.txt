@@ -1,0 +1,23 @@
+# NSOS — authority_map.txt (generic template, §1.6)
+# One authoritative store per semantic class. Every other artifact is a projection.
+# No phase may make a projection authoritative.
+
+RAW TEXT               /manuscript/raw/
+ASSERTIONS             /knowledge/assertions.jsonl
+SEMANTIC_CLAIMS        /knowledge/claims.jsonl
+WORLD_RULES            /knowledge/world_rules.jsonl
+ENTITIES               /meta/entity_registry.jsonl
+MENTIONS               /meta/mention_registry.jsonl
+SOURCE_SPANS           /meta/source_map.jsonl
+PARAGRAPHS             /meta/paragraph_registry.jsonl
+ID_RETIREMENTS         /meta/id_map.jsonl
+EVENTS                 /continuity/event_log.jsonl
+TEMPORAL_CONSTRAINTS   /continuity/temporal_constraints.jsonl
+RELATIONS              claims + schema; /graph/edges.jsonl is projection
+BELIEF_STATES          /beliefs/information_states.jsonl
+QUESTIONS              /mysteries/questions.jsonl
+CANDIDATE_SETS         /meta/candidate_sets.jsonl
+OVERRIDES              /meta/overrides.txt   (human-authoritative; overrides.jsonl generated)
+RAG_CHUNKS             /rag/chunks.jsonl
+ANALYTIC_RECORDS       /analysis/*.jsonl, /audit/*.jsonl
+CONFLICTS              /reports/conflicts.jsonl
