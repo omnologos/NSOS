@@ -83,3 +83,7 @@ NSOS was developed by Maurizio Morabito in sustained collaboration with Claude (
 ## Licence
 
 © 2026 Maurizio Morabito. Licensed under the [Creative Commons Attribution 4.0 International licence (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). You may use, adapt and share this specification, including commercially, provided you credit the author and cite this work.
+
+## Related research
+
+[BBIM — Building Bridges Innovation Methodology](https://omnologos.github.io/BBIM/) is an independent companion research project concerned with structured cross-domain exploration and innovation. [GitHub repository](https://github.com/omnologos/BBIM).
