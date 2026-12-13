@@ -2,6 +2,8 @@
 
 **NSOS — Novel Semantic Operating System — is a structured, multi-phase prompt methodology for compiling literary manuscripts into queryable, versioned and auditable semantic systems. Developed and tested predominantly using Anthropic's Claude, NSOS defines 21 phases of semantic compilation, supported by formal schemas, dependency rules and a Python validation tool.**
 
+Specification: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25167410.svg)](https://doi.org/10.5281/zenodo.25167410) · Preprint: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25167694.svg)](https://doi.org/10.5281/zenodo.25167694)
+
 Author: Maurizio Morabito, Nexological Press · ORCID [0009-0004-5497-6858](https://orcid.org/0009-0004-5497-6858)
 
 The operational series of prompts is contained in [`NSOS_COMPILER.md`](NSOS_COMPILER.md).
@@ -10,7 +12,7 @@ The operational series of prompts is contained in [`NSOS_COMPILER.md`](NSOS_COMP
 
 ## Research paper
 
-**[Can a Novel Be Compiled?](docs/downloads/Can_a_Novel_Be_Compiled_Preprint.pdf)** (PDF, preprint, December 2026)
+**[Can a Novel Be Compiled?](docs/downloads/Can_a_Novel_Be_Compiled_Preprint.pdf)** (PDF, preprint, December 2026) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25167694)
 
 *Provenance-preserving semantic compilation of a literary manuscript with a language model* — Maurizio Morabito, Nexological Press. CC BY 4.0.
 
@@ -33,7 +35,7 @@ The paper documents the author's case study of a 92,778-word Italian literary my
 
 NSOS defines a 21-phase pipeline (Phase 0 to Phase 20). A large language model executes the structured series of prompts as a compiler over a manuscript. The Python checker validates generated records; it is not the compiler. The specification is not designed exclusively for Claude, but systematic cross-model comparative validation remains outstanding. The output is a set of typed JSONL stores that cover structure, assertions, claims, entities, events, temporal constraints, belief states, mysteries, analytic layers, metrics, and a retrieval package. Every record can be traced back to a source span in the raw text.
 
-The author reports development and testing predominantly using Claude over more than 190 compiler runs on a full-length literary novel. Between runs, the author revised the manuscript only to correct errors the runs had found. The last 50–60 runs covered an adaptation of the novel into a second language.
+The accompanying preprint reports 194 compiler runs across nine versions of a 92,778-word Italian literary manuscript, including an English adaptation. Runs 141–150 designed the adaptation; runs 151–194 built it. The underlying build is not publicly released.
 
 ## Design principles
 
@@ -82,9 +84,11 @@ It exits with status 1 if it finds any ERROR, so it can be used as a gate betwee
 
 ## How to cite
 
-Use the "Cite this repository" button on GitHub. A Zenodo DOI can be added once assigned.
+Use the "Cite this repository" button on GitHub, or cite the archived research outputs below.
 
-> Morabito, M. (2026). *NSOS — Novel Semantic Operating System: a compiler specification for manuscript analysis* (Version 1.0.0). Nexological Press.
+> Morabito, M. (2026). *NSOS — Novel Semantic Operating System: a compiler specification for manuscript analysis* (Version 1.0.0). Nexological Press. https://doi.org/10.5281/zenodo.25167410
+
+> Morabito, M. (2026). *Can a Novel Be Compiled? Provenance-preserving semantic compilation of a literary manuscript with a language model* (Preprint, v1). Nexological Press. https://doi.org/10.5281/zenodo.25167694
 
 ## Acknowledgement
 
