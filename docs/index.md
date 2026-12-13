@@ -7,6 +7,8 @@ title: "NSOS — Novel Semantic Operating System"
 
 **Maurizio Morabito** · [ORCID 0009-0004-5497-6858](https://orcid.org/0009-0004-5497-6858) · Independent research · Nexological Press
 
+Specification: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25167410.svg)](https://doi.org/10.5281/zenodo.25167410) · Preprint: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25167694.svg)](https://doi.org/10.5281/zenodo.25167694)
+
 ## Research question
 
 How can a literary manuscript be represented as a semantic system without losing textual provenance, ambiguity or author authority?
@@ -27,7 +29,7 @@ NSOS defines a 21-phase pipeline (Phases 0–20) for manuscript analysis. A larg
 
 ## Research paper
 
-**[Can a Novel Be Compiled?](downloads/Can_a_Novel_Be_Compiled_Preprint.pdf)** (PDF, preprint, December 2026)
+**[Can a Novel Be Compiled?](downloads/Can_a_Novel_Be_Compiled_Preprint.pdf)** (PDF, preprint, December 2026) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25167694)
 
 *Provenance-preserving semantic compilation of a literary manuscript with a language model* — Maurizio Morabito, Nexological Press. CC BY 4.0.
 
@@ -45,7 +47,14 @@ The paper documents the author's case study of a 92,778-word Italian literary my
 
 ## Research status
 
-The author reports more than 190 compiler runs on a full-length literary novel, including runs on a second-language adaptation. The public repository provides the specification, checker and synthetic example, not the full run history. The reported development and testing used predominantly Anthropic's Claude. The specification is not designed exclusively for Claude, but systematic cross-model comparative validation remains outstanding. Independent replication and evaluation remain outstanding.
+The author reports 194 compiler runs across nine versions of a 92,778-word Italian literary manuscript, including an English adaptation. The public repository provides the specification, checker and synthetic example, not the full run history. The reported development and testing used predominantly Anthropic's Claude. The specification is not designed exclusively for Claude, but systematic cross-model comparative validation remains outstanding. Independent replication and evaluation remain outstanding.
+
+## Cite NSOS
+
+- **Compiler specification v1.0.0:** Morabito, M. (2026). *NSOS — Novel Semantic Operating System: A Compiler Specification for Manuscript Analysis*. Nexological Press. [DOI: 10.5281/zenodo.25167410](https://doi.org/10.5281/zenodo.25167410).
+- **Research paper v1:** Morabito, M. (2026). *Can a Novel Be Compiled? Provenance-preserving semantic compilation of a literary manuscript with a language model*. Preprint. Nexological Press. [DOI: 10.5281/zenodo.25167694](https://doi.org/10.5281/zenodo.25167694).
+
+Both Zenodo records were published on 13 December 2026.
 
 ## Collaboration
 
