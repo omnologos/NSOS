@@ -3,6 +3,10 @@ message: "If you use NSOS, please cite it using the metadata below."
 type: software
 title: "NSOS — Novel Semantic Operating System: a compiler specification for manuscript analysis"
 version: 1.0.0
+doi: 10.5281/zenodo.25167410
+date-released: 2026-12-12
+repository-code: https://github.com/omnologos/NSOS
+url: https://omnologos.github.io/NSOS/
 authors:
   - given-names: Maurizio
     family-names: Morabito
@@ -31,3 +35,15 @@ keywords:
   - continuity checking
   - retrieval-augmented generation
   - digital humanities
+
+preferred-citation:
+  type: unpublished
+  title: "Can a Novel Be Compiled? Provenance-preserving semantic compilation of a literary manuscript with a language model"
+  authors:
+    - given-names: Maurizio
+      family-names: Morabito
+      orcid: "https://orcid.org/0009-0004-5497-6858"
+  year: 2026
+  doi: 10.5281/zenodo.25167694
+  url: https://doi.org/10.5281/zenodo.25167694
+  notes: "Preprint, version v1; published 13 December 2026."
