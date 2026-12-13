@@ -8,11 +8,13 @@ Author: Maurizio Morabito, Nexological Press · ORCID [0009-0004-5497-6858](http
 
 The operational series of prompts is contained in [`NSOS_COMPILER.md`](NSOS_COMPILER.md).
 
-[Download the compiler specification (PDF, v1.0.0, editorially clarified)](docs/downloads/NSOS_Compiler_Specification_v1.0.0_revised.pdf)
+[Download the compiler specification (PDF, v1.0.0, DOI-enhanced edition)](docs/downloads/NSOS_Compiler_Specification_v1.0.0_DOI.pdf)
+
+The downloadable PDFs include editorial DOI and availability updates; the original Zenodo archives remain unchanged.
 
 ## Research paper
 
-**[Can a Novel Be Compiled?](docs/downloads/Can_a_Novel_Be_Compiled_Preprint.pdf)** (PDF, preprint, December 2026) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25167694)
+**[Can a Novel Be Compiled?](docs/downloads/Can_a_Novel_Be_Compiled_Preprint_DOI.pdf)** (PDF, preprint, December 2026) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25167694)
 
 *Provenance-preserving semantic compilation of a literary manuscript with a language model* — Maurizio Morabito, Nexological Press. CC BY 4.0.
 

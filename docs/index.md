@@ -25,11 +25,13 @@ NSOS defines a 21-phase pipeline (Phases 0–20) for manuscript analysis. A larg
 - Record human overrides without erasing text-derived values.
 - Track dependencies, versions and coverage.
 
-**[Download the compiler specification (PDF, v1.0.0, editorially clarified)](downloads/NSOS_Compiler_Specification_v1.0.0_revised.pdf)**
+**[Download the compiler specification (PDF, v1.0.0, DOI-enhanced edition)](downloads/NSOS_Compiler_Specification_v1.0.0_DOI.pdf)**
+
+The downloadable PDFs include editorial DOI and availability updates; the original Zenodo archives remain unchanged.
 
 ## Research paper
 
-**[Can a Novel Be Compiled?](downloads/Can_a_Novel_Be_Compiled_Preprint.pdf)** (PDF, preprint, December 2026) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25167694)
+**[Can a Novel Be Compiled?](downloads/Can_a_Novel_Be_Compiled_Preprint_DOI.pdf)** (PDF, preprint, December 2026) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25167694)
 
 *Provenance-preserving semantic compilation of a literary manuscript with a language model* — Maurizio Morabito, Nexological Press. CC BY 4.0.
 
