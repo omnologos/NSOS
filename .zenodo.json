@@ -1,0 +1,35 @@
+{
+  "title": "NSOS — Novel Semantic Operating System: A Compiler Specification for Manuscript Analysis",
+  "description": "NSOS is a structured, 21-phase prompt methodology for compiling literary manuscripts into queryable, versioned and auditable semantic systems. Developed and tested predominantly using Anthropic's Claude, it is supported by formal schemas, dependency rules, an authority map and a Python validation tool. Independent replication and systematic cross-model comparative validation remain outstanding.",
+  "creators": [
+    {
+      "name": "Morabito, Maurizio",
+      "affiliation": "Nexological Press",
+      "orcid": "0009-0004-5497-6858"
+    }
+  ],
+  "upload_type": "software",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "semantic compilation",
+    "prompt methodology",
+    "large language models",
+    "computational literary analysis",
+    "knowledge representation",
+    "provenance",
+    "digital humanities"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25167694",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://omnologos.github.io/NSOS/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}
