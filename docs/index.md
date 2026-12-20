@@ -72,6 +72,13 @@ An independent research project on structured cross-domain exploration and innov
 
 Version 1.0.0 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
+
+[ELGR — Epistemic-Lineage-Grounded Reasoning](https://omnologos.github.io/ELGR/) · [Repository](https://github.com/omnologos/ELGR) · [Preprint DOI](https://doi.org/10.5281/zenodo.25169424)
+
+A proposed framework for preserving the evidence and dependencies behind conclusions and reconsidering them when premises change.
+
+[Research portfolio](https://omnologos.github.io/)
+
 ---
 
 <footer style="text-align: center; font-size: 0.85em; opacity: 0.75;">
