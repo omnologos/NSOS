@@ -4,7 +4,7 @@ type: software
 title: "NSOS — Novel Semantic Operating System: a compiler specification for manuscript analysis"
 version: 1.0.0
 doi: 10.5281/zenodo.25167410
-date-released: 2026-12-12
+date-released: "2026-12-12"
 repository-code: https://github.com/omnologos/NSOS
 url: https://omnologos.github.io/NSOS/
 authors:
