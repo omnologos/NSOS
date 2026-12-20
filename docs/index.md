@@ -3,6 +3,8 @@ layout: default
 title: "NSOS — Novel Semantic Operating System"
 ---
 
+[← Back to Omnologos homepage](https://omnologos.github.io/)
+
 **NSOS — Novel Semantic Operating System — is a structured, multi-phase prompt methodology for compiling literary manuscripts into queryable, versioned and auditable semantic systems. Developed and tested predominantly using Anthropic's Claude, NSOS defines 21 phases of semantic compilation, supported by formal schemas, dependency rules and a Python validation tool.**
 
 **Maurizio Morabito** · [ORCID 0009-0004-5497-6858](https://orcid.org/0009-0004-5497-6858) · Independent research · Nexological Press
