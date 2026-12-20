@@ -103,3 +103,9 @@ NSOS was developed by Maurizio Morabito in sustained collaboration with Claude (
 ## Related research
 
 [BBIM — Building Bridges Innovation Methodology](https://omnologos.github.io/BBIM/) is an independent companion research project concerned with structured cross-domain exploration and innovation. [GitHub repository](https://github.com/omnologos/BBIM).
+
+[ELGR — Epistemic-Lineage-Grounded Reasoning](https://omnologos.github.io/ELGR/) · [Repository](https://github.com/omnologos/ELGR) · [Preprint DOI](https://doi.org/10.5281/zenodo.25169424)
+
+A proposed framework for preserving the evidence and dependencies behind conclusions and reconsidering them when premises change.
+
+[Research portfolio](https://omnologos.github.io/)
